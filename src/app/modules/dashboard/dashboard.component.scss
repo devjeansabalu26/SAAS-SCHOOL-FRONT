@@ -1,0 +1,23 @@
+.page-card {
+  max-width: 860px;
+  margin: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  padding: 1.25rem;
+}
+
+.user-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.user-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #ebebf0;
+}
+
+.user-list li:last-child {
+  border-bottom: none;
+}

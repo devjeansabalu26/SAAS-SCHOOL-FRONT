@@ -1,0 +1,14 @@
+<section class="page-card">
+  <h1>Dashboard</h1>
+  <p>Usuarios actuales desde la API (ejemplo de lista):</p>
+
+  <ng-container *ngIf="usuarios.length; else empty">
+    <ul class="user-list">
+      <li *ngFor="let u of usuarios">{{ u.nombre }} ({{ u.email }}) - tenant: {{ u.tenantId || 'N/A' }}</li>
+    </ul>
+  </ng-container>
+
+  <ng-template #empty>
+    <p>No hay usuarios cargados.</p>
+  </ng-template>
+</section>
