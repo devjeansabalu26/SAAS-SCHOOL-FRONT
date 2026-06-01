@@ -1,0 +1,49 @@
+.change-mode-web {
+  width: 80px;
+  height: 40px;
+  border-radius: 999px;
+  background: #ececec;
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all .35s ease;
+  user-select: none;
+
+  .slider {
+    position: absolute;
+    right: 0px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all .35s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    .icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+  &.dark {
+    background: #111827;
+    .slider {
+      left: 0px;
+      right: auto;
+      background: #000000;
+    }
+    .icon svg {
+      color: white;
+    }
+  }
+}

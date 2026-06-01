@@ -1,0 +1,173 @@
+@use '../../../../shared/styles/mixins' as *;
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--color-bg);
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__banner {
+    position: relative;
+    background: var(--gradient-banner);
+    display: flex;
+    align-items: center;
+    padding: 5rem;
+    overflow: hidden;
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+
+      background: radial-gradient(
+        circle at top left,
+        rgba(255, 255, 255, 0.2),
+        transparent 30%
+      );
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1.25rem;
+        border-radius: 999px;
+        background: var(--badge-bg);
+        backdrop-filter: blur(12px);
+        color: white;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-bottom: 1.5rem;
+      }
+
+      h1 {
+        margin: 0 0 2rem;
+        font-size: clamp(2.5rem, 5vw, 5rem);
+        line-height: 1.05;
+        font-weight: 800;
+        color: white;
+      }
+
+      p {
+        max-width: 520px;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  &__form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: var(--color-bg);
+
+    .form-wrapper {
+      width: 100%;
+      max-width: 500px;
+      @include glass-effect;
+      border-radius: var(--border-radius-lg);
+      padding: 3rem;
+      animation: fadeIn .5s ease;
+
+      h2 {
+        color: var(--color-text);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        margin-bottom: .5rem;
+      }
+
+      p {
+        color: var(--color-text-muted);
+        margin-bottom: 2rem;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: .7rem;
+
+        label {
+          color: var(--color-text-secondary);
+          font-size: .95rem;
+          font-weight: 500;
+        }
+
+        input {
+          @include auth-input;
+        }
+      }
+
+      button {
+        height: 56px;
+        border: none;
+        border-radius: 999px;
+        background: var(--gradient-primary);
+        color: var(--button-text);
+        font-weight: 600;
+        font-size: .95rem;
+        cursor: pointer;
+        transition: var(--transition);
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: var(--shadow-hover);
+        }
+
+        &:active {
+          transform: scale(.98);
+        }
+      }
+
+      .links {
+        margin-top: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+
+        a {
+          color: var(--color-primary);
+          text-decoration: none;
+          font-weight: 500;
+          transition: var(--transition);
+
+          &:hover {
+            opacity: .8;
+          }
+        }
+      }
+    }
+  }
+}
+
+.theme-switch {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 768px) {
+    top: 1rem;
+    right: 1rem;
+  }
+}

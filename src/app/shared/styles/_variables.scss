@@ -1,0 +1,15 @@
+:root {
+  --color-primary: #CEB090  ;
+  --color-primary-light: #4d312d;
+  --color-primary-dark: #CEB090;
+  --button-text: #ffffff;
+  --badge-bg: rgba(255,255,255,.12);
+  --gradient-primary: linear-gradient(135deg, var(--color-primary),var(--color-primary-dark));
+  --gradient-banner: linear-gradient(135deg, var(--color-primary-light),var(--color-primary));
+  --shadow-primary: 0 0 30px rgba(123,44,255,.35);
+  --shadow-hover: 0 0 25px rgba(123,44,255,.45);
+  --border-radius-lg: 24px;
+  --border-radius-md: 16px;
+  --border-radius-sm: 12px;
+  --transition: all .3s ease;
+}

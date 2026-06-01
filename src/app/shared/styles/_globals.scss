@@ -1,0 +1,14 @@
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: Inter, sans-serif;
+  transition:
+    background .3s ease,
+    color .3s ease;
+}
