@@ -1,0 +1,30 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+
+selector:'app-topbar',
+
+standalone:true,
+
+imports:[
+CommonModule
+],
+
+templateUrl:'./topbar.component.html',
+
+styleUrl:'./topbar.component.scss'
+
+})
+
+export class TopbarComponent{
+
+user={
+
+name:'Priscilla',
+
+company:'Colegio San Martín'
+
+};
+
+}

@@ -1,19 +1,39 @@
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Injectable, inject } from '@angular/core';
 import { ApiService } from './api.service';
 
-interface LoginPayload { email: string; password: string; }
-interface RegisterPayload { email: string; nombre: string; password: string; tenantId?: string; }
+@Injectable({
+  providedIn:'root'
+})
+export class AuthService{
 
-@Injectable({ providedIn: 'root' })
-export class AuthService {
-  constructor(private api: ApiService) {}
+    private api=inject(ApiService);
 
-  login(data: LoginPayload): Observable<{ access_token: string; expires_in?: string }> {
-    return this.api.post('/auth/login', data);
-  }
+    login(data:any){
+        return this.api.post('auth/login',data);
+    }
 
-  register(data: RegisterPayload): Observable<any> {
-    return this.api.post('/auth/register', data);
-  }
+    register(data:any){
+        return this.api.post('auth/register',data);
+    }
+
+    forgotPassword(data:any){
+    return this.api.post('auth/forgot-password',data);
+    }
+
+    verifyCode(data:any){
+    return this.api.post('auth/verify-code',data);
+    }
+
+    resetPassword(data:any){
+        return this.api.post('auth/reset-password',data);
+    }
+
+    refreshToken(data:any){
+        return this.api.post('auth/refresh',data);
+    }
+
+    logout(){
+        return this.api.post('auth/logout',{});
+    }
+
 }

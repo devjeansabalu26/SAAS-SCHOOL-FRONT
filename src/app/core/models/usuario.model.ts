@@ -6,3 +6,19 @@ export interface Usuario {
   createdAt?: string;
   updatedAt?: string;
 }
+
+
+
+export interface LoginResponse{
+
+  access_token:string;
+  expires_in:string;
+  refresh_token:string;
+  refresh_expires_in:string;
+  user:{
+  id:number;
+  email:string;
+  nombre:string;
+  };
+
+}

@@ -1,0 +1,114 @@
+Listado de rutas de carpetas
+El n£mero de serie del volumen es EE6E-0A0E
+C:.
+|   estructura.txt
+|   index.html
+|   main.ts
+|   styles.scss
+|   
++---app
+|   |   app.config.ts
+|   |   app.html
+|   |   app.routes.ts
+|   |   app.scss
+|   |   app.spec.ts
+|   |   app.ts
+|   |   
+|   +---core
+|   |   +---app-layouts
+|   |   |       app-layout.component.html
+|   |   |       app-layout.component.scss
+|   |   |       app-layout.component.ts
+|   |   |       
+|   |   +---config
+|   |   |       menu.config.ts
+|   |   |       
+|   |   +---guards
+|   |   +---interceptors
+|   |   +---models
+|   |   |       menu.model.ts
+|   |   |       usuario.model.ts
+|   |   |       
+|   |   \---services
+|   |           api.service.ts
+|   |           auth.service.ts
+|   |           storage.service.ts
+|   |           usuarios.service.ts
+|   |           
+|   +---modules
+|   |   +---alumnos
+|   |   |   +---alumnos-create
+|   |   |   |       alumnos-create.component.html
+|   |   |   |       alumnos-create.component.scss
+|   |   |   |       alumnos-create.component.ts
+|   |   |   |       
+|   |   |   \---alumnos-list
+|   |   |           alumnos-list.component.html
+|   |   |           alumnos-list.component.scss
+|   |   |           alumnos-list.component.ts
+|   |   |           
+|   |   +---auth
+|   |   |   +---models
+|   |   |   +---pages
+|   |   |   |   +---forgot-password
+|   |   |   |   +---login
+|   |   |   |   |       login.page.html
+|   |   |   |   |       login.page.scss
+|   |   |   |   |       login.page.ts
+|   |   |   |   |       
+|   |   |   |   \---register
+|   |   |   +---register
+|   |   |   |       register.component.html
+|   |   |   |       register.component.scss
+|   |   |   |       register.component.ts
+|   |   |   |       
+|   |   |   \---services
+|   |   +---configuracion
+|   |   +---dashboard
+|   |   |       dashboard.component.html
+|   |   |       dashboard.component.scss
+|   |   |       dashboard.component.ts
+|   |   |       
+|   |   +---gestion-alumnos
+|   |   |       gestion-alumnos.component.html
+|   |   |       gestion-alumnos.component.scss
+|   |   |       gestion-alumnos.component.ts
+|   |   |       
+|   |   +---gestion-asistencia
+|   |   +---gestion-docentes
+|   |   +---gestion-pagos
+|   |   \---reportes
+|   \---shared
+|       +---components
+|       |   +---change-mode-web
+|       |   |       change-mode-web.component.html
+|       |   |       change-mode-web.component.scss
+|       |   |       change-mode-web.component.ts
+|       |   |       
+|       |   +---modals
+|       |   +---router-outlet
+|       |   +---sidebar
+|       |   |       sidebar.component.html
+|       |   |       sidebar.component.scss
+|       |   |       sidebar.component.ts
+|       |   |       
+|       |   \---topbar
+|       |           topbar.component.html
+|       |           topbar.component.scss
+|       |           topbar.component.ts
+|       |           
+|       +---services
+|       |       theme.service.ts
+|       |       
+|       \---styles
+|               _animations.scss
+|               _globals.scss
+|               _mixins.scss
+|               _responsive.scss
+|               _themes.scss
+|               _variables.scss
+|               
+\---enviroments
+        environment.prod.ts
+        environment.ts
+        

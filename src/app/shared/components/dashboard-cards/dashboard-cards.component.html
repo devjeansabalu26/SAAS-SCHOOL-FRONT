@@ -1,0 +1,55 @@
+<div class="cards">
+
+    <div
+
+        class="card"
+
+        *ngFor="let item of cards">
+
+        <div
+            class="card-icon"
+            [style.background]="item.color">
+
+            <span class="material-icons">
+
+                {{item.icon}}
+
+            </span>
+
+        </div>
+
+        <div class="card-info">
+
+            <span class="title">
+
+                {{item.title}}
+
+            </span>
+
+            <h2>
+
+                {{item.value}}
+
+            </h2>
+
+            <div class="bottom">
+
+                <span class="percent">
+
+                    ↑ {{item.percentage}}%
+
+                </span>
+
+                <small>
+
+                    este mes
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

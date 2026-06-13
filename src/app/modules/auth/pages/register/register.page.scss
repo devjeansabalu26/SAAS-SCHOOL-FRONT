@@ -1,0 +1,45 @@
+@use '../login/login.page.scss';
+
+.success{
+
+  margin-top:15px;
+
+  padding:12px;
+
+  border-radius:8px;
+
+  background:#dcfce7;
+
+  border:1px solid #86efac;
+
+  color:#166534;
+
+  font-size:14px;
+
+}
+
+.login-success{
+
+  margin:15px 0;
+
+  padding:12px;
+
+  border-radius:8px;
+
+  background:#dcfce7;
+
+  border:1px solid #86efac;
+
+  color:#166534;
+
+  font-size:14px;
+
+}
+
+button:disabled{
+
+  opacity:.7;
+
+  cursor:not-allowed;
+
+}

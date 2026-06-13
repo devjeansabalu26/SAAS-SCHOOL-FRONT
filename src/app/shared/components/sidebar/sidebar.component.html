@@ -1,0 +1,62 @@
+<div class="sidebar">
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-icon">🎓</div>
+
+    <div class="logo-info">
+      <h2>Masdasdal</h2>
+      <small>dasdsad</small>
+    </div>
+  </div>
+
+  <!-- Menús -->
+
+  <div class="menu">
+    <ng-container *ngFor="let item of menu">
+      <div class="menu-group">
+        <a
+          class="menu-item"
+          [routerLink]="item.route || null"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="item.children ? toggle(item.id) : null"
+        >
+          <div class="left">
+            <span class="material-icons">
+              {{ item.icon }}
+            </span>
+
+            <span>
+              {{ item.title }}
+            </span>
+          </div>
+
+          <span
+            *ngIf="item.children"
+            class="material-icons expand"
+            [class.rotate]="isOpen(item.id)"
+          >
+            expand_more
+          </span>
+        </a>
+
+        <!-- Hijos -->
+
+        <div class="submenu" *ngIf="item.children && isOpen(item.id)">
+          <a
+            *ngFor="let child of item.children"
+            class="submenu-item"
+            [routerLink]="child.route"
+            routerLinkActive="active"
+          >
+            <span class="material-icons">
+              {{ child.icon }}
+            </span>
+
+            {{ child.title }}
+          </a>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
