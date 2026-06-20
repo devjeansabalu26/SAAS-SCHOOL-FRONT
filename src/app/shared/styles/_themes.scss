@@ -1,23 +1,33 @@
+:root {
+  /* Accent / Branding global */
+  --accent-primary: #6d4aff;
+  --accent-secondary: #8b5cf6;
+  --accent-soft: rgba(109, 74, 255, 0.12);
+  --accent-hover: rgba(109, 74, 255, 0.08);
+}
+
 [data-theme='dark'] {
-  --color-bg: #06010f;
-  --color-surface: #12071f;
-  --color-surface-2: #1b0d2e;
+  --color-bg: #1f1f1f;
+  --color-surface: #2d2d2c;
+  --color-surface-2: #353535;
   --color-text: #ffffff;
   --color-text-secondary: #d1d5db;
   --color-text-muted: #9ca3af;
   --color-border: rgba(255,255,255,.08);
+  --color-border-strong: rgba(255,255,255,.16);
   --glass-bg: rgba(255,255,255,.04);
-  --shadow-card:0 0 30px rgba(123,44,255,.15);
+  --shadow-card: 0 0 30px rgba(123,44,255,.15);
 }
 
 [data-theme='light'] {
   --color-bg: #f8fafc;
   --color-surface: #ffffff;
-  --color-surface-2: #f1f5f9;
+  --color-surface-2: #f8fafc;
   --color-text: #0f172a;
   --color-text-secondary: #334155;
   --color-text-muted: #64748b;
   --color-border: rgba(15,23,42,.08);
+  --color-border-strong: rgba(15,23,42,.12);
   --glass-bg: rgba(255,255,255,.75);
   --shadow-card: 0 10px 40px rgba(15,23,42,.08);
 }

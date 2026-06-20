@@ -3,11 +3,15 @@ import { Component } from '@angular/core';
 import { Usuario } from '../../core/models/usuario.model';
 import { UsuariosService } from '../../core/services/usuarios.service';
 import { DashboardCardsComponent } from "../../shared/components/dashboard-cards/dashboard-cards.component";
+import { EnrollmentChartComponent } from "./components/enrollment-chart/enrollment-chart.component";
+import { DistributionChartComponent } from "./components/distribution-chart/distribution-chart.component";
+import { TopStudentsComponent } from "./components/top-students/top-students.component";
+import { RecentActivityComponent } from "./components/recent-activity/recent-activity.component";
 
 @Component({
   standalone: true,
   selector: 'app-dashboard',
-  imports: [CommonModule, DashboardCardsComponent],
+  imports: [CommonModule, DashboardCardsComponent, EnrollmentChartComponent, DistributionChartComponent, TopStudentsComponent, RecentActivityComponent],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
 })
@@ -25,7 +29,7 @@ export class DashboardComponent {
 
   icon:'groups',
 
-  color:'#6C63FF'
+  color:'#008FFB'
 
   },
 
@@ -54,6 +58,20 @@ export class DashboardComponent {
   icon:'diversity_3',
 
   color:'#F39C12'
+
+  },
+
+  {
+
+  title:'Ingresos',
+
+  value:'S/ 58,430',
+
+  percentage:18,
+
+  icon:'payments',
+
+  color:'#E84393'
 
   },
 

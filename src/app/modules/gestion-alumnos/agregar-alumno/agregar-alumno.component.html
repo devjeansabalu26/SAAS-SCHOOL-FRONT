@@ -1,0 +1,199 @@
+<div class="modal-backdrop" (click)="cerrarModal()">
+
+  <div class="modal-card" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+
+      <div>
+        <h2>{{ titulo }}</h2>
+        <p>{{ descripcion }}</p>
+      </div>
+
+      <button class="close-btn" (click)="cerrarModal()">
+        <span class="material-icons">close</span>
+      </button>
+
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()">
+
+      <div class="form-grid">
+
+        <div class="form-field">
+          <label>Código</label>
+
+          <input
+            type="text"
+            formControlName="codigo"
+            placeholder="Ej: 001"
+          >
+
+          <small *ngIf="campoInvalido('codigo')">
+            El código es obligatorio.
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label>Nombres</label>
+
+          <input
+            type="text"
+            formControlName="nombres"
+            placeholder="Ingrese nombres"
+          >
+
+          <small *ngIf="campoInvalido('nombres')">
+            Los nombres son obligatorios.
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label>Apellidos</label>
+
+          <input
+            type="text"
+            formControlName="apellidos"
+            placeholder="Ingrese apellidos"
+          >
+
+          <small *ngIf="campoInvalido('apellidos')">
+            Los apellidos son obligatorios.
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label>Género</label>
+
+          <select formControlName="genero">
+            <option value="">Seleccione</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+          </select>
+
+          <small *ngIf="campoInvalido('genero')">
+            El género es obligatorio.
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label>Edad</label>
+
+          <input
+            type="number"
+            formControlName="edad"
+            placeholder="Ej: 12"
+          >
+
+          <small *ngIf="campoInvalido('edad')">
+            La edad es obligatoria.
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label>Clase</label>
+
+          <input
+            type="text"
+            formControlName="clase"
+            placeholder="Ej: 1A"
+          >
+
+          <small *ngIf="campoInvalido('clase')">
+            La clase es obligatoria.
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label>Promedio</label>
+
+          <input
+            type="number"
+            formControlName="promedio"
+            placeholder="Ej: 9.5"
+          >
+        </div>
+
+        <div class="form-field">
+          <label>Faltas</label>
+
+          <input
+            type="number"
+            formControlName="faltas"
+            placeholder="Ej: 0"
+          >
+        </div>
+
+        <div class="form-field">
+          <label>Estado</label>
+
+          <select formControlName="estado">
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Teléfono</label>
+
+          <input
+            type="text"
+            formControlName="telefono"
+            placeholder="Ej: 987654321"
+          >
+        </div>
+
+        <div class="form-field">
+          <label>Correo</label>
+
+          <input
+            type="email"
+            formControlName="correo"
+            placeholder="correo@email.com"
+          >
+
+          <small *ngIf="campoInvalido('correo')">
+            Ingrese un correo válido.
+          </small>
+        </div>
+
+        <div class="form-field full">
+          <label>Dirección</label>
+
+          <input
+            type="text"
+            formControlName="direccion"
+            placeholder="Ingrese dirección"
+          >
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="cerrarModal()"
+        >
+          {{ modo === 'ver' ? 'Cerrar' : 'Cancelar' }}
+        </button>
+
+        <button
+          *ngIf="modo !== 'ver'"
+          type="submit"
+          class="btn btn-primary"
+        >
+          <span class="material-icons">
+            {{ modo === 'crear' ? 'add' : 'save' }}
+          </span>
+
+          {{ modo === 'crear' ? 'Agregar alumno' : 'Guardar cambios' }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

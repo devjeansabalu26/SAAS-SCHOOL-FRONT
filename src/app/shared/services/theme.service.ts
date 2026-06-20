@@ -35,4 +35,16 @@ export class ThemeService {
   toggle(theme: ThemeMode): void {
     this.setTheme(theme);
   }
+
+  setAccentTheme(theme: {
+    primary: string;
+    secondary: string;
+  }) {
+    const root = document.documentElement;
+
+    root.style.setProperty(
+      '--accent-primary',
+      theme.primary
+    );
+  }
 }

@@ -1,0 +1,268 @@
+<section class="gestion-alumnos">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Alumnos</h1>
+
+      <p>
+        Total:
+        <strong>{{ alumnos.length }}</strong>
+      </p>
+    </div>
+
+    <div class="header-actions">
+
+      <button class="btn btn-secondary">
+        <span class="material-icons">download</span>
+        Exportar data
+      </button>
+
+      <button class="btn btn-primary" (click)="abrirCrear()">
+        <span class="material-icons">add</span>
+        Agregar alumno
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="filters">
+
+    <button class="filter-btn">
+      Clases
+      <span class="material-icons">expand_more</span>
+    </button>
+
+    <button class="filter-btn">
+      Edad
+      <span class="material-icons">expand_more</span>
+    </button>
+
+    <button class="filter-btn">
+      Promedio
+      <span class="material-icons">expand_more</span>
+    </button>
+
+    <button class="filter-btn">
+      <span class="material-icons">tune</span>
+      Todos los filtros
+    </button>
+
+  </div>
+
+  <div class="table-card">
+
+    <ng-container *ngIf="alumnos.length > 0; else emptyState">
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>
+                <input type="checkbox">
+              </th>
+              <th>ID</th>
+              <th>Alumno</th>
+              <th>Género</th>
+              <th>Edad</th>
+              <th>Clase</th>
+              <th>Promedio</th>
+              <th>Faltas</th>
+              <th>Estado</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let alumno of alumnos; trackBy: trackByAlumnoId">
+
+              <td>
+                <input type="checkbox">
+              </td>
+
+              <td>
+                <strong class="code">
+                  {{ alumno.codigo }}
+                </strong>
+              </td>
+
+              <td>
+                <div class="student-info">
+
+                  <div class="avatar">
+                    {{ alumno.nombres.charAt(0) }}{{ alumno.apellidos.charAt(0) }}
+                  </div>
+
+                  <div>
+                    <strong>
+                      {{ alumno.nombres }} {{ alumno.apellidos }}
+                    </strong>
+
+                    <span>
+                      {{ alumno.correo || 'Sin correo' }}
+                    </span>
+                  </div>
+
+                </div>
+              </td>
+
+              <td>{{ alumno.genero }}</td>
+
+              <td>{{ alumno.edad }}</td>
+
+              <td>{{ alumno.clase }}</td>
+
+              <td>
+                <strong class="grade">
+                  {{ alumno.promedio }}
+                </strong>
+              </td>
+
+              <td>
+                <span
+                  class="faltas"
+                  [class.warning]="alumno.faltas > 5"
+                >
+                  {{ alumno.faltas }}
+                </span>
+              </td>
+
+              <td>
+                <span
+                  class="estado"
+                  [class.inactivo]="alumno.estado === 'Inactivo'"
+                >
+                  {{ alumno.estado }}
+                </span>
+              </td>
+
+              <td class="actions">
+
+                <button
+                  class="icon-btn"
+                  title="Ver"
+                  (click)="abrirVer(alumno)"
+                >
+                  <span class="material-icons">visibility</span>
+                </button>
+
+                <button
+                  class="icon-btn"
+                  title="Editar"
+                  (click)="abrirEditar(alumno)"
+                >
+                  <span class="material-icons">edit</span>
+                </button>
+
+                <div class="menu-wrapper">
+
+                  <button
+                    class="icon-btn"
+                    title="Más opciones"
+                    (click)="toggleMenu(alumno.id)"
+                  >
+                    <span class="material-icons">more_horiz</span>
+                  </button>
+
+                  <div
+                    class="dropdown"
+                    *ngIf="menuAbiertoId === alumno.id"
+                  >
+
+                    <button (click)="abrirVer(alumno)">
+                      <span class="material-icons">visibility</span>
+                      Ver detalle
+                    </button>
+
+                    <button (click)="abrirEditar(alumno)">
+                      <span class="material-icons">edit</span>
+                      Editar
+                    </button>
+
+                    <button>
+                      <span class="material-icons">groups</span>
+                      Agregar a grupo
+                    </button>
+
+                    <button
+                      class="danger"
+                      (click)="eliminarAlumno(alumno)"
+                    >
+                      <span class="material-icons">delete</span>
+                      Eliminar
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="table-footer">
+
+        <span>
+          1 a {{ alumnos.length }} de {{ alumnos.length }}
+        </span>
+
+        <div class="pagination">
+          <button disabled>
+            <span class="material-icons">chevron_left</span>
+          </button>
+
+          <span>Página 1 de 1</span>
+
+          <button disabled>
+            <span class="material-icons">chevron_right</span>
+          </button>
+        </div>
+
+      </div>
+
+    </ng-container>
+
+    <ng-template #emptyState>
+
+      <div class="empty-state">
+
+        <div class="empty-icon">
+          <span class="material-icons">school</span>
+        </div>
+
+        <h2>No hay alumnos registrados</h2>
+
+        <p>
+          Intenta agregar un alumno para comenzar.
+        </p>
+
+        <button class="btn btn-primary" (click)="abrirCrear()">
+          <span class="material-icons">add</span>
+          Agregar alumno
+        </button>
+
+      </div>
+
+    </ng-template>
+
+  </div>
+
+</section>
+
+<app-agregar-alumno
+  *ngIf="mostrarModal"
+  [modo]="modoModal"
+  [alumno]="alumnoSeleccionado"
+  (cerrar)="cerrarModal()"
+  (guardar)="guardarAlumno($event)">
+</app-agregar-alumno>

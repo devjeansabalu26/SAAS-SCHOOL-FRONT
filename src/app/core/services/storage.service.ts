@@ -1,37 +1,65 @@
-import { Injectable } from "@angular/core";
+import { Injectable } from '@angular/core';
 
 @Injectable({
-providedIn:'root'
+  providedIn: 'root'
 })
-export class StorageService{
+export class StorageService {
 
-set(key:string,value:any){
+  private readonly ACCESS_TOKEN = 'access_token';
+  private readonly REFRESH_TOKEN = 'refresh_token';
+  private readonly USER = 'user';
 
-localStorage.setItem(
-key,
-JSON.stringify(value)
-);
+  setAccessToken(token: string): void {
+    localStorage.setItem(
+      this.ACCESS_TOKEN,
+      token
+    );
+  }
 
-}
+  getAccessToken(): string | null {
+    return localStorage.getItem(
+      this.ACCESS_TOKEN
+    );
+  }
 
-get(key:string){
+  setRefreshToken(token: string): void {
+    localStorage.setItem(
+      this.REFRESH_TOKEN,
+      token
+    );
+  }
 
-const value=localStorage.getItem(key);
+  getRefreshToken(): string | null {
+    return localStorage.getItem(
+      this.REFRESH_TOKEN
+    );
+  }
 
-return value?JSON.parse(value):null;
+  setUser(user: any): void {
+    localStorage.setItem(
+      this.USER,
+      JSON.stringify(user)
+    );
+  }
+  getUser<T>(): T | null {
 
-}
+    const user = localStorage.getItem('user');
 
-remove(key:string){
+    if (!user || user === 'undefined') {
+      return null;
+    }
 
-localStorage.removeItem(key);
+    try {
+      return JSON.parse(user);
+    } catch {
+      return null;
+    }
 
-}
+  }
+  clear(): void {
 
-clear(){
+    localStorage.clear();
+    sessionStorage.clear();
 
-localStorage.clear();
-
-}
-
+  }
 }

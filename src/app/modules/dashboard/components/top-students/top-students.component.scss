@@ -1,0 +1,66 @@
+.widget-card {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+}
+
+h3 {
+  margin: 0 0 24px;
+  font-size: 24px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 14px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+td {
+  padding: 16px 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.student-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-primary));
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.star {
+  text-align: center;
+}
+
+.view-all {
+  display: block;
+  margin-top: 20px;
+  text-align: center;
+  color: var(--accent-primary);
+  font-weight: 600;
+  cursor: pointer;
+}

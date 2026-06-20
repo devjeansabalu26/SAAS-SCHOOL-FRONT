@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MenuItem } from '../../../core/models/menu.model';
+import { ChangeModeWebComponent } from '../change-mode-web/change-mode-web.component';
 
 @Component({
 
@@ -9,7 +10,7 @@ selector:'app-sidebar',
 
 standalone:true,
 
-imports:[
+imports:[ChangeModeWebComponent,
 CommonModule,
 RouterModule
 ],
@@ -47,5 +48,19 @@ isOpen(id:string){
 return this.opened.includes(id);
 
 }
+
+  onThemeChange(theme: 'light' | 'dark'): void {
+
+    document.documentElement.setAttribute(
+      'data-theme',
+      theme
+    );
+
+    localStorage.setItem(
+      'theme',
+      theme
+    );
+
+  }
 
 }

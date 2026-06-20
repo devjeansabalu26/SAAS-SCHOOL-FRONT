@@ -1,29 +1,32 @@
-<div class="dashboard">
+<div class="dashboard-container">
 
-    <div class="header">
-
-        <div>
-
-            <h1>
-
-                Bienvenido Priscilla 👋
-
-            </h1>
-
-            <p>
-
-                Resumen general de la institución
-
-            </p>
-
-        </div>
-
+  <div class="header">
+    <div>
+      <h1>Bienvenido Priscilla 👋</h1>
+      <p>Resumen general de la institución</p>
     </div>
+  </div>
 
-    <app-dashboard-cards
+  <app-dashboard-cards
+    [cards]="cards">
+  </app-dashboard-cards>
 
-        [cards]="cards">
+  <!-- FILA DE GRÁFICOS -->
+  <div class="dashboard-grid charts-grid">
 
-    </app-dashboard-cards>
+    <app-enrollment-chart />
+
+    <app-distribution-chart />
+
+  </div>
+
+  <!-- FILA INFERIOR -->
+  <div class="dashboard-grid bottom-grid">
+
+    <app-top-students />
+
+    <app-recent-activity />
+
+  </div>
 
 </div>

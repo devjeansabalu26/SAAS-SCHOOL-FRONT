@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { ApiService } from './api.service';
+import { ApiService } from '../../../core/services/api.service';
 
 @Injectable({
   providedIn:'root'

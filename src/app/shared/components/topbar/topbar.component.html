@@ -1,17 +1,70 @@
 <header class="topbar">
-  <div class="left">
-    <h2>Bienvenido {{ user.name }}</h2>
 
-    <p>
-      {{ user.company }}
-    </p>
+  <div class="left">
+
+    <button
+      class="menu-btn"
+      (click)="toggleSidebar.emit()">
+
+      <span class="material-icons">
+        menu
+      </span>
+
+    </button>
+
+    <div class="search-box">
+
+      <span class="material-icons search-icon">
+        search
+      </span>
+
+      <input
+        type="text"
+        placeholder="Buscar alumnos, docentes, cursos..."
+      />
+
+    </div>
+
   </div>
 
   <div class="right">
-    <button>🔔</button>
 
-    <button>⚙️</button>
+    <button class="action-btn">
+      <span class="material-icons">
+        notifications_none
+      </span>
+      <span class="badge">3</span>
+    </button>
 
-    <div class="avatar">P</div>
+    <button class="action-btn">
+      <span class="material-icons">
+        mail_outline
+      </span>
+      <span class="badge">5</span>
+    </button>
+
+    <div class="user-info" (click)="logout()">
+
+  <div class="avatar">
+    P
   </div>
+
+  <div class="user-data">
+
+    <h4>Priscilla Lily</h4>
+
+    <span>
+      Administrador
+    </span>
+
+  </div>
+
+  <span class="material-icons">
+    expand_more
+  </span>
+
+</div>
+
+  </div>
+
 </header>

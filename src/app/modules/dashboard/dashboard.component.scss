@@ -1,23 +1,132 @@
-.page-card {
-  max-width: 860px;
-  margin: auto;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-  padding: 1.25rem;
+.dashboard-container {
+  width: 100%;
+  max-width: 1580px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  color: var(--color-text);
+
+  overflow-x: hidden;
+  min-width: 0;
 }
 
-.user-list {
-  list-style: none;
+/* ================= HEADER ================= */
+
+.header {
+  margin-bottom: 4px;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.header p {
   margin: 0;
-  padding: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
 }
 
-.user-list li {
-  padding: 0.6rem 0;
-  border-bottom: 1px solid #ebebf0;
+/* ================= BASE GRID ================= */
+
+.dashboard-grid {
+  width: 100%;
+  display: grid;
+  gap: 24px;
+  align-items: stretch;
+  min-width: 0;
 }
 
-.user-list li:last-child {
-  border-bottom: none;
+/* ================= CHARTS GRID ================= */
+/* PC grande: gráfico barras 1000px + donut 500px */
+
+.charts-grid {
+  grid-template-columns: 1000px 400px;
+  gap: 30px;
+}
+
+/* ================= BOTTOM GRID ================= */
+
+.bottom-grid {
+  grid-template-columns: minmax(0, 1.6fr) minmax(380px, 0.9fr);
+}
+
+/* Evita desbordes internos */
+
+app-enrollment-chart,
+app-distribution-chart,
+app-top-students,
+app-recent-activity {
+  display: block;
+  min-width: 0;
+}
+
+/* ================= CUANDO NO ENTRA 1000 + 500 ================= */
+/* Baja el donut debajo y centra ambos */
+
+@media (max-width: 1650px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  app-enrollment-chart {
+    width: 100%;
+    max-width: 1000px;
+  }
+
+  app-distribution-chart {
+    width: 100%;
+    max-width: 500px;
+  }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1200px) {
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    gap: 20px;
+  }
+
+  .header h1 {
+    font-size: 1.55rem;
+    line-height: 1.2;
+  }
+
+  .header p {
+    font-size: 13px;
+  }
+
+  .dashboard-grid {
+    gap: 18px;
+  }
+
+  app-enrollment-chart,
+  app-distribution-chart {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-container {
+    gap: 16px;
+  }
+
+  .header h1 {
+    font-size: 1.35rem;
+  }
 }

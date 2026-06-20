@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 
 import { ChangeModeWebComponent } from '../../../../shared/components/change-mode-web/change-mode-web.component';
-import { AuthService } from '../../../../core/services/auth.service';
+import { AuthService } from '../../services/auth.service';
 import { StorageService } from '../../../../core/services/storage.service';
 
 @Component({
@@ -75,19 +75,16 @@ export class LoginPage {
 
         next: (resp: any) => {
 
-          this.storage.set(
-            'access_token',
-            resp.access_token
+          this.storage.setAccessToken(
+            resp.data.access_token
           );
 
-          this.storage.set(
-            'refresh_token',
-            resp.refresh_token
+          this.storage.setRefreshToken(
+            resp.data.refresh_token
           );
 
-          this.storage.set(
-            'user',
-            resp.user
+          this.storage.setUser(
+            resp.data.user
           );
 
           this.router.navigate(['/dashboard']);

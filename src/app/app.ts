@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { AuthInitService } from './core/services/auth-init.service';
 
 @Component({
   selector: 'app-root',
@@ -8,5 +9,13 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('SAAS-COLEGIO-FRONT');
+  constructor(
+    private authInit: AuthInitService
+  ) {}
+
+  ngOnInit(): void {
+
+    this.authInit.initialize();
+  }
 }
+

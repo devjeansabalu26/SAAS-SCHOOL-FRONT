@@ -1,0 +1,41 @@
+<div class="widget-card">
+  <h3>Alumnos Destacados</h3>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>ID</th>
+          <th>Grado</th>
+          <th>Promedio</th>
+          <th>Asistencia</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for(student of students; track student.codigo){
+          <tr>
+            <td class="student-cell">
+              <div class="avatar">
+                {{ student.nombre.charAt(0) }}
+              </div>
+
+              <span>{{ student.nombre }}</span>
+            </td>
+
+            <td>{{ student.codigo }}</td>
+            <td>{{ student.grado }}</td>
+            <td>{{ student.promedio }}</td>
+            <td>{{ student.asistencia }}</td>
+
+            <td class="star">⭐</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <a class="view-all">Ver todos los alumnos</a>
+</div>

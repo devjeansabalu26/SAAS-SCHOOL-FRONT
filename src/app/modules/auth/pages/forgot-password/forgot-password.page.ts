@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 import { ChangeModeWebComponent } from '../../../../shared/components/change-mode-web/change-mode-web.component';
-import { AuthService } from '../../../../core/services/auth.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   standalone: true,

@@ -41,7 +41,8 @@
         </a>
 
         <!-- Hijos -->
-
+        <div class="theme-switch">
+        </div>
         <div class="submenu" *ngIf="item.children && isOpen(item.id)">
           <a
             *ngFor="let child of item.children"
@@ -58,5 +59,7 @@
         </div>
       </div>
     </ng-container>
+    <app-change-mode-web (changeToggle)="onThemeChange($event)"> </app-change-mode-web>
+
   </div>
 </div>

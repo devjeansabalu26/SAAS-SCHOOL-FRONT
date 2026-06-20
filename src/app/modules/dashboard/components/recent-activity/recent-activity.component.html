@@ -1,0 +1,26 @@
+<div class="widget-card">
+  <h3>Actividad Reciente</h3>
+
+  @for(activity of activities; track activity.title){
+    <div class="activity-item">
+      <div class="icon">
+        <span class="material-icons">
+          {{ activity.icon }}
+        </span>
+      </div>
+
+      <div class="content">
+        <h4>{{ activity.title }}</h4>
+        <p>{{ activity.subtitle }}</p>
+      </div>
+
+      <span class="time">
+        {{ activity.time }}
+      </span>
+    </div>
+  }
+
+  <a class="view-all">
+    Ver toda la actividad
+  </a>
+</div>

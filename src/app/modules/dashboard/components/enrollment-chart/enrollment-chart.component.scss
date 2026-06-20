@@ -1,0 +1,142 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.widget-card {
+  width: 100%;
+  min-width: 0;
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  border-radius: 20px;
+  padding: 18px 20px;
+
+  border: 1px solid var(--color-border-strong);
+
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 1px var(--color-border);
+
+  overflow: hidden;
+}
+
+.widget-header h3 {
+  color: var(--color-text);
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.chart-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 6px;
+}
+
+.chart-inner {
+  width: 100%;
+  min-width: 0;
+}
+
+apx-chart {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ============================= */
+/* APEXCHARTS COLOR THEME */
+/* ============================= */
+
+::ng-deep .apexcharts-legend-text {
+  font-size: 14px !important;
+  color: var(--color-text) !important;
+}
+
+::ng-deep .apexcharts-text {
+  fill: var(--color-text) !important;
+}
+
+::ng-deep .apexcharts-text tspan {
+  fill: var(--color-text) !important;
+  color: var(--color-text) !important;
+}
+
+::ng-deep .apexcharts-xaxis text,
+::ng-deep .apexcharts-yaxis text {
+  fill: var(--color-text) !important;
+}
+
+::ng-deep .apexcharts-xaxis-label,
+::ng-deep .apexcharts-yaxis-label {
+  fill: var(--color-text) !important;
+}
+
+::ng-deep .apexcharts-gridline {
+  stroke: var(--color-border) !important;
+}
+
+::ng-deep .apexcharts-tooltip {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-border-strong) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+::ng-deep .apexcharts-tooltip-title {
+  background: var(--color-surface-2) !important;
+  color: var(--color-text) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+::ng-deep .apexcharts-canvas {
+  max-width: 100% !important;
+}
+
+::ng-deep .apexcharts-svg {
+  max-width: 100% !important;
+}
+
+/* Scroll interno */
+
+.chart-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.chart-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chart-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+  .widget-card {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .widget-header h3 {
+    font-size: 16px;
+  }
+
+  .chart-inner {
+    min-width: 620px;
+  }
+}
+
+@media (max-width: 480px) {
+  .widget-card {
+    padding: 16px;
+  }
+
+  .chart-inner {
+    min-width: 600px;
+  }
+}
